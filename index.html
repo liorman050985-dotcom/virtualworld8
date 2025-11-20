@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiplayer Sprite Game</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body dir="rtl">
+  <div id="hud">
+    <input id="name" placeholder="שם שחקן" maxlength="20" />
+    <button id="saveName">שמור</button>
+    <div id="status">מתחבר...</div>
+    <div id="online" class="online">מחוברים: 0</div>
+    <div id="scoreDisplay" class="score">ניקוד: 0 🪙: 0</div>
+    <button id="leaderboardBtn" title="לוח תוצאות">🏆</button>
+    <button id="adminBtn" title="פאנל מנהלים">⚙️</button>
+  </div>
+  <div id="leaderboardPanel" role="dialog" aria-hidden="true">
+    <div class="leaderboardWindow">
+      <div class="leaderboardHeader">
+        <div class="title">🏆 לוח תוצאות</div>
+        <button class="closeBtn" id="closeLeaderboard">✕</button>
+      </div>
+      <div class="leaderboardBody" id="leaderboardList"></div>
+    </div>
+  </div>
+  <div id="adminPanel" role="dialog" aria-hidden="true">
+    <div class="adminWindow">
+      <div class="adminHeader">
+        <div class="title">פאנל מנהלים</div>
+        <button class="closeBtn" id="closeAdmin">✕</button>
+      </div>
+      <div class="adminBody">
+        <div class="adminSection">
+          <div class="sectionTitle">מצב שרת</div>
+          <div id="adminStats" class="adminStats"></div>
+        </div>
+        <div class="adminSection">
+          <div class="sectionTitle">שחקנים מחוברים</div>
+          <div id="adminPlayers" class="adminPlayers"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <canvas id="game"></canvas>
+  <div id="chat">
+    <div id="messages" aria-hidden="true"></div>
+    <button id="chatToggle" aria-expanded="false" title="הצגת היסטוריית צ'אט">הצג היסטוריה</button>
+    <form id="chatForm">
+      <button id="emojiBtn" type="button" title="אמוג'ים">😊</button>
+      <button id="bagBtn" type="button" title="תיק / סל חפצים">🎒</button>
+      <button id="shopBtn" type="button" title="חנות">🛒</button>
+      <input id="chatInput" placeholder="כתוב הודעה..." maxlength="200" autocomplete="off" />
+      <button>שלח</button>
+      <div id="emojiPanel" role="menu" aria-hidden="true"></div>
+    </form>
+  </div>
+  <div id="bagPanel" role="dialog" aria-hidden="true"></div>
+  <div id="shopPanel" role="dialog" aria-hidden="true"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
